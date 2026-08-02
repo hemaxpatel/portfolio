@@ -62,17 +62,6 @@ export default function Home() {
         </div>
         <IconCloud customImages={customImages} />
 
-        {/* My Journey */}
-        <div className="mt-20 z-10 px-4 md:px-10 w-full max-w-5xl">
-          <div className="text-center">
-            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500">
-              My Journey
-            </h2>
-          </div>
-
-          <Timeline />
-        </div>
-
         {/* Projects */}
         <div
           id="projects"
@@ -82,6 +71,17 @@ export default function Home() {
             Projects
           </h2>
           <ProjectsSection />
+        </div>
+
+        {/* My Journey */}
+        <div className="mt-20 z-10 px-4 md:px-10 w-full max-w-5xl">
+          <div className="text-center">
+            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500">
+              My Journey
+            </h2>
+          </div>
+
+          <Timeline />
         </div>
 
         {/* Social Nebula */}
