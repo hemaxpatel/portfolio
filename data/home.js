@@ -17,6 +17,7 @@ const customImages = [
   { src: "/skills/postman.png", alt: "Postman" },
   { src: "/skills/mongodb.png", alt: "MongoDB" },
   { src: "/skills/postgresql.png", alt: "PostgreSQL" },
+  { src: "/skills/redis.png", alt:"Redis" },
   { src: "/skills/nextjs.png", alt: "Next.js" },
   { src: "/skills/prisma.png", alt: "Prisma" },
   { src: "/skills/csharp.png", alt: "C#" },

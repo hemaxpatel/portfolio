@@ -4,8 +4,13 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { Satellite } from "lucide-react";
 import Particles from "@/components/ui/particles";
-import ContactForm from "@/components/contact-form";
-import { contactInfo, socialLinks } from "./contactPageData";
+import ContactForm from "@/components/contact/ContactForm";
+import { contactInfo } from "@/data/contact";
+import { socialLinks } from "@/data/social";
+
+const otherChannels = socialLinks.filter(
+  (link) => !["Email", "GitHub", "LinkedIn"].includes(link.label)
+);
 
 const Contact = () => {
   const router = useRouter();
@@ -85,7 +90,7 @@ const Contact = () => {
             <div>
               <p className="text-gray-400 mb-4">Find me elsewhere</p>
               <div className="flex flex-wrap gap-4">
-                {socialLinks.map((link, idx) => (
+                {otherChannels.map((link, idx) => (
                   <a
                     key={idx}
                     href={link.url}
@@ -110,13 +115,13 @@ const Contact = () => {
         <div className="flex justify-center">
           <button
             onClick={() => router.push("/")}
-            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-2xl font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
+            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
           >
             <span className="flex items-center gap-2">
-              <span className="group-hover:-translate-x-1 transition-transform duration-300">
+              {/* <span className="group-hover:-translate-x-1 transition-transform duration-300">
                 ←
-              </span>
-              Back to Home
+              </span> */}
+              Home
             </span>
           </button>
         </div>

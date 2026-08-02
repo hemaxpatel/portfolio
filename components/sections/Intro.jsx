@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import astronautImg from "../public/astronaut.png";
+import astronautImg from "@/public/astronaut.png";
 
 const titles = [
   "Full Stack Developer",

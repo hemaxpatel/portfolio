@@ -2,10 +2,10 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
-import { customImages } from "./homePageData";
-import Intro from "@/components/intro";
-import Timeline from "@/components/timelines/timeline";
-import Projects from "@/components/projects.jsx";
+import { customImages } from "@/data/home";
+import Intro from "@/components/sections/Intro";
+import Timeline from "@/components/sections/Timeline";
+import ProjectsSection from "@/components/sections/ProjectsSection";
 import Snowfall from "react-snowfall";
 
 // Dynamically import components with SSR disabled to prevent hydration errors
@@ -81,7 +81,7 @@ export default function Home() {
           <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-purple-500">
             Projects
           </h2>
-          <Projects />
+          <ProjectsSection />
         </div>
 
         {/* Social Nebula */}

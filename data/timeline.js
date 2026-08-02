@@ -3,7 +3,7 @@ import { MdWork, MdSchool } from "react-icons/md";
 const timelineData = [
   {
     type: "work",
-    date: "January 2026 - Present",
+    date: "Jan 2026 - Present",
     title: ".NET Trainee",
     subtitle: "@ Cygnet One, Ahmedabad",
     icon: <MdWork />,
@@ -44,7 +44,7 @@ const timelineData = [
   },
   {
     type: "education",
-    date: "Sept 2022 - Apr 2026",
+    date: "Sep 2022 - Apr 2026",
     title: "Bachelor of Technology in Computer Engineering",
     subtitle: "@ CHARUSAT, Changa",
     icon: <MdSchool />,

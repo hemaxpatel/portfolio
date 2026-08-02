@@ -3,7 +3,7 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import timelineData from "./timelineData";
+import timelineData from "@/data/timeline";
 
 const TimelineItem = ({
   date,

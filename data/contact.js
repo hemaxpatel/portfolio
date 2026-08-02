@@ -35,31 +35,4 @@ const contactInfo = [
   },
 ];
 
-const socialLinks = [
-  {
-    icon: FaInstagram,
-    url: "https://www.instagram.com/hemax_patel",
-    label: "Instagram",
-    hoverColor: "hover:text-pink-400",
-  },
-  {
-    icon: SiHackerrank,
-    url: "https://www.hackerrank.com/hemaxpatel",
-    label: "HackerRank",
-    hoverColor: "hover:text-green-500",
-  },
-  {
-    icon: SiLeetcode,
-    url: "https://leetcode.com/hemaxpatel",
-    label: "LeetCode",
-    hoverColor: "hover:text-yellow-400",
-  },
-  {
-    icon: SiGooglecloud,
-    url: "https://www.skills.google/public_profiles/444b90fd-6496-431d-bf77-99290f5912ee",
-    label: "Google Cloud",
-    hoverColor: "hover:text-blue-400",
-  },
-];
-
-export { contactInfo, socialLinks };
+export { contactInfo };

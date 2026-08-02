@@ -1,4 +1,4 @@
-import { projects } from "@/components/index.js";
+import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {

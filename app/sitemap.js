@@ -1,10 +1,10 @@
-import projects from "@/components/projects/projects.js";
+import projects from "@/data/projects.js";
 
 export default function sitemap() {
   const baseUrl = "https://hemax.vercel.app";
 
   // Static pages
-  const routes = ["", "/about", "/projects"].map((route) => ({
+  const routes = ["", "/about", "/projects", "/contact"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
     changeFrequency: route === "" ? "weekly" : "monthly",
