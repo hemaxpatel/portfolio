@@ -38,7 +38,7 @@ const Contact = () => {
           </div>
           <br />
 
-          <h2 className="inline-block text-4xl md:text-5xl font-bold bg-gradient-to-r from-violet-400 via-fuchsia-500 to-rose-500 bg-clip-text text-transparent">
+          <h2 className="inline-block text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
             Let's Connect
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
