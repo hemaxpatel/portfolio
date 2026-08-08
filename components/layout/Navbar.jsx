@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { quickLinks } from "@/data/general";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -11,13 +12,6 @@ export default function Navbar() {
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    // { name: "Projects", href: "/#projects" },
-    { name: "Contact", href: "/contact" },
-  ];
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
@@ -78,7 +72,7 @@ export default function Navbar() {
 
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
+            {quickLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
@@ -115,7 +109,7 @@ export default function Navbar() {
         {/* Mobile Dropdown Menu */}
         {isOpen && (
           <div className="lg:hidden border-t border-white/10 px-4 pt-3 pb-4 space-y-1">
-            {navLinks.map((link) => {
+            {quickLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link

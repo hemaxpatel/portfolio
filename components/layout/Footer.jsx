@@ -2,13 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  // { name: "Projects", href: "/#projects" },
-  { name: "Contact", href: "/contact" },
-];
+import { quickLinks } from "@/data/general";
 
 const Footer = () => {
   return (

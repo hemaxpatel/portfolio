@@ -1,3 +1,11 @@
+const roles = [
+  "Full Stack Developer",
+  "Cloud & DevOps Enthusiast",
+  // ".NET & Next.js Specialist",
+  "Problem Solver",
+  "Imaginary Astronaut",
+];
+
 // Custom images for skill planet
 const customImages = [
   { src: "/skills/c.png", alt: "C" },
@@ -30,4 +38,4 @@ const customImages = [
   { src: "/skills/github.png", alt: "GitHub" },
 ];
 
-export { customImages };
+export { roles, customImages };

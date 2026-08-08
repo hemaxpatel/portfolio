@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
 import { customImages } from "@/data/home";
-import Intro from "@/components/sections/Intro";
+import Hero from "@/components/sections/Hero";
 import Timeline from "@/components/sections/Timeline";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import Snowfall from "react-snowfall";
@@ -48,8 +48,8 @@ export default function Home() {
           />
         )}
 
-        {/* intro */}
-        <Intro />
+        {/* Hero section */}
+        <Hero />
 
         {/* Skill Planet */}
         <div className="mt-10 text-center z-10">

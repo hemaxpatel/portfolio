@@ -11,14 +11,7 @@ import {
 } from "framer-motion";
 import { ChevronDown, Download, ArrowRight } from "lucide-react";
 import astronautImg from "@/public/astronaut.png";
-
-const roles = [
-  "Full Stack Developer",
-  "Cloud & DevOps Enthusiast",
-  // ".NET & Next.js Specialist",
-  "Problem Solver",
-  "Imaginary Astronaut",
-];
+import { roles } from "@/data/home";
 
 const EASE = [0.16, 1, 0.3, 1]; // smooth "expo-out" feel used across every entrance
 
@@ -132,7 +125,7 @@ function StarField({ mouseX, mouseY }) {
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
 }
 
-export default function Intro() {
+export default function Hero() {
   const sectionRef = useRef(null);
   const [roleIndex, setRoleIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
