@@ -67,7 +67,7 @@ export default function Home() {
           id="projects"
           className="my-20 z-10 px-4 w-full max-w-6xl justify-center text-center"
         >
-          <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-purple-500">
+          <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500">
             Projects
           </h2>
           <ProjectsSection />
@@ -76,7 +76,7 @@ export default function Home() {
         {/* My Journey */}
         <div className="mt-20 z-10 px-4 md:px-10 w-full max-w-5xl">
           <div className="text-center">
-            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500">
+            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-purple-500 ">
               My Journey
             </h2>
           </div>

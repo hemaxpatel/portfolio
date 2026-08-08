@@ -9,7 +9,7 @@ const ProjectCard = ({ project }) => {
   return (
     <div
       onClick={() => router.push(`/projects/${project.id}`)}
-      className="group relative cursor-pointer rounded-3xl overflow-hidden border border-white/10 hover:border-white/25 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+      className="group relative cursor-pointer rounded-3xl overflow-hidden border border-gray-700 hover:border-white/25 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
     >
       {/* Thumbnail */}
       <div className="relative h-48 overflow-hidden">
@@ -21,7 +21,7 @@ const ProjectCard = ({ project }) => {
       </div>
 
       {/* Content — glass panel, matches About/Contact cards */}
-      <div className="relative p-5 text-center backdrop-blur-xl bg-gradient-to-br from-white/5 to-white/0 border-t border-white/10">
+      <div className="relative p-5 text-center border-white/10">
         <h3 className="text-lg font-semibold text-white group-hover:text-gray-200 transition-colors duration-300">
           {project.name}
         </h3>

@@ -33,7 +33,7 @@ const TimelineItem = ({
       border: `1px solid ${borderColor}40`,
       boxShadow: `0 8px 32px 0 ${borderColor}30`,
       padding: "24px",
-      borderRadius: "16px",
+      borderRadius: "24px",
     }}
     contentArrowStyle={{ borderRight: `7px solid ${borderColor}` }}
     date={date}
