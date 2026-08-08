@@ -41,7 +41,9 @@ const Footer = () => {
           ))}
         </nav>
 
-        <p className="text-sm text-gray-500">© 2026 Hemax Patel</p>
+        <p className="text-sm text-gray-500">
+          © {new Date().getFullYear()} Hemax Patel
+        </p>
       </div>
     </footer>
   );
