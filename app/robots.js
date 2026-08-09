@@ -7,6 +7,6 @@ export default function robots() {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://hemax.vercel.app/sitemap.xml",
+    sitemap: "https://hemax.is-a.dev/sitemap.xml",
   };
 }

@@ -74,9 +74,9 @@ const About = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-8 pt-40 pb-20 space-y-24">
         {/* About Me Section */}
         <section id="about-me" className="space-y-6">
-          <h2 className="inline-block text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-500 to-teal-600 bg-clip-text text-transparent">
+          <h1 className="inline-block text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-500 to-teal-600 bg-clip-text text-transparent">
             About Me
-          </h2>
+          </h1>
           <div className="p-6 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 space-y-4">
             <p className="text-gray-300 text-lg leading-relaxed">
               I'm <strong className="text-cyan-400">Hemax Patel</strong>, a

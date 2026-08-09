@@ -13,7 +13,7 @@ const otherChannels = socialLinks.filter(
   (link) => !["Email", "GitHub", "LinkedIn"].includes(link.label),
 );
 
-const CALENDLY_URL = "https://calendly.com/hemax-work/30min";
+const CALENDLY_URL = "https://calendly.com/hemax/30min";
 
 const Contact = () => {
   const router = useRouter();
@@ -59,9 +59,9 @@ const Contact = () => {
           </div>
           <br />
 
-          <h2 className="inline-block text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+          <h1 className="inline-block text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
             Let's Connect
-          </h2>
+          </h1>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
             Got a project, an opportunity, or just want to say hi? Drop a
             message below and I'll get back to you as soon as I can.

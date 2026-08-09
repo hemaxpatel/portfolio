@@ -294,6 +294,10 @@ export default function Hero() {
               Hemax{" "}
             </span>
             <span className="text-white/90">Patel</span> */}
+            <p className="sr-only">
+              {roles.join(" · ")} — Full Stack Developer specializing in React,
+              Next.js, Node.js, and .NET Core
+            </p>
           </h1>
 
           <div className="h-8 flex items-center justify-center font-mono text-base md:text-lg text-cyan-300 mt-3">

@@ -18,10 +18,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://hemax.vercel.app"),
+  metadataBase: new URL("https://hemax.is-a.dev"),
   title: {
     default: "Hemax Patel | Space Theme Developer Portfolio",
     template: "%s | Hemax Patel",
+  },
+  alternates: {
+    canonical: "/",
   },
   description:
     "Immersive space-themed portfolio of Full Stack Developer Hemax Patel. Featuring React, Next.js, Node.js, .NET Core with cosmic animations, particle effects, and interactive 3D elements. Explore projects in a stunning universe-inspired design.",
@@ -63,10 +66,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://hemax.vercel.app",
+    url: "https://hemax.is-a.dev",
     siteName: "Hemax Patel Portfolio",
-    title:
-      "Hemax Patel | Space Theme Developer Portfolio with Cosmic Animations",
+    title: "Hemax Patel | Space Theme Developer Portfolio with Cosmic Animations",
     description:
       "Experience an immersive space-themed developer portfolio featuring particle effects, cosmic animations, and 3D elements. Full Stack Developer specializing in React, Next.js, Node.js with stunning visual design.",
     images: [
@@ -98,8 +100,10 @@ export const metadata = {
     },
   },
   verification: {
-    google: "sa7BXUfIHSzOpRo_HZok1fsnmNxFxePYIChkxZMdWn4",
-    // Add after verifying in Google Search Console
+    // NOTE: issued for the hemax.vercel.app property in Search Console. Keep this as it is
+    // google: "sa7BXUfIHSzOpRo_HZok1fsnmNxFxePYIChkxZMdWn4",
+    // Hemax.is-a.dev
+    google: "cunugTe3M7IJ-_T9ezkL_pYW9S6C0oxq4IcRvytCNYU",
   },
 };
 
@@ -108,7 +112,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Hemax Patel",
-    url: "https://hemax.vercel.app",
+    url: "https://hemax.is-a.dev",   // ← was hemax.vercel.app
     jobTitle: "Full Stack Developer",
     description:
       "Full Stack Developer with a space-themed interactive portfolio featuring cosmic animations, particle effects, and 3D elements. Specializing in React, Next.js, Node.js, .NET Core and cloud technologies",
@@ -119,22 +123,20 @@ export default function RootLayout({ children }) {
       "https://www.hackerrank.com/profile/hemaxpatel",
     ],
     knowsAbout: [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Node.js",
-      "MongoDB",
-      "PostgreSQL",
-      "AWS",
-      "Google Cloud",
-      "Full Stack Development",
-      "Framer Motion",
-      "Three.js",
-      "3D Animations",
-      "Particle Effects",
-      "Interactive UI Design",
+      "JavaScript", "TypeScript", "React", "Next.js", "Node.js",
+      "MongoDB", "PostgreSQL", "AWS", "Google Cloud",
+      "Full Stack Development", "Framer Motion", "Three.js",
+      "3D Animations", "Particle Effects", "Interactive UI Design",
     ],
+  };
+
+  // NEW — add this block
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Hemax Patel Portfolio",
+    url: "https://hemax.is-a.dev",
+    description: "Space-themed developer portfolio of Hemax Patel, Full Stack Developer.",
   };
 
   return (
@@ -144,10 +146,13 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* NEW — add this second script tag */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Navbar />
         {children}
         <Analytics />
