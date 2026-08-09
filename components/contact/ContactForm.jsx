@@ -1,4 +1,3 @@
-// done
 "use client";
 
 import { useState } from "react";
@@ -16,7 +15,12 @@ export default function ContactForm() {
   };
 
   const validate = () => {
-    if (!form.name.trim() || !form.email.trim() || !form.subject.trim() || !form.message.trim()) {
+    if (
+      !form.name.trim() ||
+      !form.email.trim() ||
+      !form.subject.trim() ||
+      !form.message.trim()
+    ) {
       return "All fields are required.";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -69,7 +73,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="relative rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden">
+    <div className="relative rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl overflow-hidden">
       {/* Console header bar */}
       <div className="flex items-center justify-between px-6 py-3 border-b border-white/10 bg-white/5">
         <div className="flex items-center gap-2">
@@ -82,13 +86,24 @@ export default function ContactForm() {
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-5">
+      <form
+        onSubmit={handleSubmit}
+        className="p-6 md:p-8 space-y-5 backdrop:blur-sm"
+      >
         {/* honeypot field for spam bots */}
-        <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
+        <input
+          type="checkbox"
+          name="botcheck"
+          className="hidden"
+          style={{ display: "none" }}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-2">
-            <label htmlFor="name" className="text-xs tracking-widest text-gray-500">
+            <label
+              htmlFor="name"
+              className="text-xs tracking-widest text-gray-500"
+            >
               Name
             </label>
             <input
@@ -103,7 +118,10 @@ export default function ContactForm() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="email" className="text-xs tracking-widest text-gray-500">
+            <label
+              htmlFor="email"
+              className="text-xs tracking-widest text-gray-500"
+            >
               Email
             </label>
             <input
@@ -119,7 +137,10 @@ export default function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="subject" className="text-xs tracking-widest text-gray-500">
+          <label
+            htmlFor="subject"
+            className="text-xs tracking-widest text-gray-500"
+          >
             Subject
           </label>
           <input
@@ -134,7 +155,10 @@ export default function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="message" className="text-xs tracking-widest text-gray-500">
+          <label
+            htmlFor="message"
+            className="text-xs tracking-widest text-gray-500"
+          >
             Message
           </label>
           <textarea
@@ -165,17 +189,19 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="group w-full md:w-auto px-8 py-3 bg-white text-black rounded-full font-semibold shadow-lg hover:shadow-xl hover:shadow-white/15 transition-all duration-300 hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
+          className="group relative w-full md:w-auto px-8 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-white/10 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
         >
+          <span className="absolute inset-0 rounded-full bg-linear-to-r from-white/0 via-white/0 to-white/0 group-hover:from-white/5 group-hover:via-white/10 group-hover:to-white/5 transition-all duration-500" />
+
           {status === "loading" ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Sending...
+              <Loader2 className="relative w-4 h-4 animate-spin" />
+              <span className="relative">Sending...</span>
             </>
           ) : (
             <>
-              Send Message
-              <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              <span className="relative">Send Message</span>
+              <Send className="relative w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
             </>
           )}
         </button>

@@ -3,7 +3,21 @@ import { MdWork, MdSchool } from "react-icons/md";
 const timelineData = [
   {
     type: "work",
-    date: "January 2026 - Present",
+    date: "Jul 2026 - Present",
+    title: "Associate Software Engineer",
+    subtitle: "@ Cygnet One, Ahmedabad",
+    icon: <MdWork />,
+    iconBg: "#2196f3",
+    borderColor: "#2196f3",
+    description: [
+      "Developing and enhancing web applications & microservices using ASP.NET Core, Blazor, SQL Server, and MongoDB.",
+      "Taking ownership of feature development, bug fixing, and application enhancements to deliver reliable solutions.",
+      "Collaborating with teams to build scalable, high-performance applications and improve overall application quality.",
+    ],
+  },
+  {
+    type: "work",
+    date: "Jan 2026 - Jun 2026",
     title: ".NET Trainee",
     subtitle: "@ Cygnet One, Ahmedabad",
     icon: <MdWork />,
@@ -20,8 +34,8 @@ const timelineData = [
     title: "Full Stack Developer Intern",
     subtitle: "@ TLK Industries, Remote",
     icon: <MdWork />,
-    iconBg: "#2196f3",
-    borderColor: "#2196f3",
+    iconBg: "#4caf50",
+    borderColor: "#4caf50",
     description: [
       "Collaborated with other developers to gather requirements and design web application features.",
       "Developed and maintained full-stack web applications using Next.js, Node.js, Express.js, and PostgreSQL, ensuring high performance and responsiveness.",
@@ -44,12 +58,12 @@ const timelineData = [
   },
   {
     type: "education",
-    date: "Sept 2022 - Apr 2026",
+    date: "Sep 2022 - Apr 2026",
     title: "Bachelor of Technology in Computer Engineering",
     subtitle: "@ CHARUSAT, Changa",
     icon: <MdSchool />,
-    iconBg: "#4caf50",
-    borderColor: "#4caf50",
+    iconBg: "#2196f3",
+    borderColor: "#2196f3",
     description: [
       "Pursued from Devang Patel Institute of Advance Technology and Research (DEPSTAR), CHARUSAT and passed with Distinction.",
       "Coursework: Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, Advanced Web Development, Software Engineering, etc.",

@@ -1,3 +1,11 @@
+const roles = [
+  "Full Stack Developer",
+  "Cloud & DevOps Enthusiast",
+  // ".NET & Next.js Specialist",
+  "Problem Solver",
+  "Imaginary Astronaut",
+];
+
 // Custom images for skill planet
 const customImages = [
   { src: "/skills/c.png", alt: "C" },
@@ -17,6 +25,7 @@ const customImages = [
   { src: "/skills/postman.png", alt: "Postman" },
   { src: "/skills/mongodb.png", alt: "MongoDB" },
   { src: "/skills/postgresql.png", alt: "PostgreSQL" },
+  { src: "/skills/redis.png", alt:"Redis" },
   { src: "/skills/nextjs.png", alt: "Next.js" },
   { src: "/skills/prisma.png", alt: "Prisma" },
   { src: "/skills/csharp.png", alt: "C#" },
@@ -29,4 +38,4 @@ const customImages = [
   { src: "/skills/github.png", alt: "GitHub" },
 ];
 
-export { customImages };
+export { roles, customImages };
