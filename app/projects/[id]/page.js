@@ -79,7 +79,7 @@ const ProjectDetails = () => {
     <div className="relative pt-12 min-h-screen w-full bg-black text-white overflow-hidden">
       <Particles
         className="absolute inset-0 z-0"
-        quantity={300}
+        quantity={150}
         ease={80}
         color={"ffffff"}
         refresh
@@ -89,7 +89,7 @@ const ProjectDetails = () => {
         {/* Title Section */}
         <div className="space-y-4">
           <h1 className="text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-r from-cyan-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-cyan-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent">
               {project.name}
             </span>
           </h1>
@@ -100,7 +100,7 @@ const ProjectDetails = () => {
 
         {/* Slideshow */}
         <div className="relative w-full mx-auto group">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl h-[250px] sm:h-[350px] md:h-[450px] xl:h-[600px] bg-white/[0.02]">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl h-62.5 sm:h-87.5 md:h-112.5 xl:h-150 bg-white/2">
             <AnimatePresence
               initial={false}
               custom={direction}
@@ -121,7 +121,7 @@ const ProjectDetails = () => {
               />
             </AnimatePresence>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
           </div>
 
           <button
@@ -156,7 +156,7 @@ const ProjectDetails = () => {
         </div>
 
         {/* Description - boxed like other sections */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-6 md:p-8 shadow-lg">
+        <div className="rounded-2xl border border-white/10 bg-white/3 backdrop-blur-sm p-6 md:p-8 shadow-lg">
           <p className="text-lg text-gray-300 leading-relaxed">
             {project.description}
           </p>
@@ -165,7 +165,7 @@ const ProjectDetails = () => {
         {/* Tech Stack */}
         <div className="space-y-4">
           <h2 className="text-3xl font-bold">
-            <span className="bg-gradient-to-r from-cyan-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-cyan-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent">
               Tech Stack
             </span>
           </h2>
@@ -182,7 +182,7 @@ const ProjectDetails = () => {
               return (
                 <span
                   key={i}
-                  className={`px-4 py-2 rounded-full bg-gradient-to-r ${
+                  className={`px-4 py-2 rounded-full bg-linear-to-r ${
                     colorSchemes[i % colorSchemes.length]
                   } font-medium transition-all duration-300 hover:scale-105 backdrop-blur-sm shadow-lg`}
                 >

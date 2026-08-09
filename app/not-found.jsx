@@ -9,7 +9,7 @@ export default function NotFound() {
       {/* particles bg */}
       <Particles
         className="absolute inset-0 z-0"
-        quantity={400}
+        quantity={150}
         ease={80}
         color={"#ffffff"}
         refresh
@@ -21,7 +21,7 @@ export default function NotFound() {
           {/* Grid rings */}
           <div className="absolute inset-0 rounded-full border border-green-400/15" />
           <div className="absolute inset-7 rounded-full border border-green-400/15" />
-          <div className="absolute inset-[3.5rem] rounded-full border border-green-400/15" />
+          <div className="absolute inset-14 rounded-full border border-green-400/15" />
 
           {/* Crosshair */}
           <div className="absolute w-full h-px bg-green-400/10" />

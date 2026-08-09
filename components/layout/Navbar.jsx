@@ -37,7 +37,7 @@ export default function Navbar() {
   return (
     <div
       className={`fixed top-0 w-full z-50 flex justify-center transition-transform duration-300 ${
-        showNavbar ? "translate-y-0" : "-translate-y-[150%]"
+        showNavbar ? "translate-y-0" : "translate-y-[-150%]"
       }`}
     >
       {/* Dimming backdrop behind the open mobile menu */}
@@ -60,11 +60,11 @@ export default function Navbar() {
             className="group flex items-center hover:scale-105 transition-transform duration-300"
           >
             <div className="text-3xl font-mono font-bold flex items-center">
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 &lt;
               </span>
               <span className="text-white mx-1">HP</span>
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 /&gt;
               </span>
             </div>
@@ -87,7 +87,7 @@ export default function Navbar() {
                   <span
                     className={
                       active
-                        ? "bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+                        ? "bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
                         : ""
                     }
                   >
@@ -124,7 +124,7 @@ export default function Navbar() {
                   <span
                     className={
                       active
-                        ? "bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+                        ? "bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
                         : ""
                     }
                   >

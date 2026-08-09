@@ -36,7 +36,7 @@ const Contact = () => {
       {/* Particles Background */}
       <Particles
         className="absolute inset-0 z-0"
-        quantity={300}
+        quantity={150}
         ease={80}
         color={"#ffffff"}
         refresh
@@ -53,13 +53,13 @@ const Contact = () => {
               className="absolute w-16 h-16 rounded-full border border-purple-400/30 animate-radar-ping"
               style={{ animationDelay: "1.2s" }}
             />
-            <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 flex items-center justify-center backdrop-blur-sm">
+            <div className="relative w-14 h-14 rounded-full bg-linear-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 flex items-center justify-center backdrop-blur-sm">
               <Satellite className="w-6 h-6 text-cyan-300" />
             </div>
           </div>
           <br />
 
-          <h1 className="inline-block text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+          <h1 className="inline-block text-4xl md:text-5xl font-bold bg-linear-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
             Let's Connect
           </h1>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
@@ -70,7 +70,7 @@ const Contact = () => {
 
         {/* Book a Call CTA */}
         <section className="relative">
-          <div className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-10 overflow-hidden">
+          <div className="relative rounded-3xl border border-white/10 bg-white/3 backdrop-blur-xl p-8 md:p-10 overflow-hidden">
             {/* soft ambient glow */}
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl" />
             <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
@@ -88,9 +88,9 @@ const Contact = () => {
 
               <button
                 onClick={() => setShowBooking(true)}
-                className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-cyan-500/10 shrink-0"
+                className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/6 hover:shadow-lg hover:shadow-cyan-500/10 shrink-0"
               >
-                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400/0 via-blue-400/0 to-purple-400/0 group-hover:from-cyan-400/10 group-hover:via-blue-400/10 group-hover:to-purple-400/10 transition-all duration-500" />
+                <span className="absolute inset-0 rounded-full bg-linear-to-r from-cyan-400/0 via-blue-400/0 to-purple-400/0 group-hover:from-cyan-400/10 group-hover:via-blue-400/10 group-hover:to-purple-400/10 transition-all duration-500" />
                 <CalendarClock className="w-4 h-4 relative text-cyan-300 group-hover:text-cyan-200 transition-colors duration-300" />
                 <span className="relative">Book a Call</span>
               </button>
@@ -109,7 +109,7 @@ const Contact = () => {
                   href={info.href}
                   target={info.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className={`group flex items-center gap-4 p-4 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md hover:bg-white/[0.06] transition-all duration-300 ${info.hoverBorder}`}
+                  className={`group flex items-center gap-4 p-4 rounded-full border border-white/10 bg-white/3 backdrop-blur-md hover:bg-white/6 transition-all duration-300 ${info.hoverBorder}`}
                 >
                   <div
                     className={`w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 transition-colors duration-300 ${info.hoverBg}`}
@@ -130,7 +130,7 @@ const Contact = () => {
             </div>
 
             {/* Divider */}
-            <div className="h-px w-full bg-gradient-to-r from-white/10 via-white/5 to-transparent" />
+            <div className="h-px w-full bg-linear-to-r from-white/10 via-white/5 to-transparent" />
 
             {/* Socials */}
             <div>
@@ -188,7 +188,7 @@ const Contact = () => {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md overflow-hidden"
+              className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-white/3 backdrop-blur-md overflow-hidden"
             >
               <button
                 onClick={() => setShowBooking(false)}

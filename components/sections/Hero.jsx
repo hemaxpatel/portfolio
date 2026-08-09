@@ -12,118 +12,9 @@ import {
 import { ChevronDown, Download, ArrowRight } from "lucide-react";
 import astronautImg from "@/public/astronaut.png";
 import { roles } from "@/data/home";
+import StarField from "@/components/layout/StarField";
 
 const EASE = [0.16, 1, 0.3, 1]; // smooth "expo-out" feel used across every entrance
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const handler = (e) => setReduced(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return reduced;
-}
-
-/**
- * Ambient deep-space starfield. Density scales with viewport so it reads as
- * rich as the rest of the site's particle field. The vanishing point is
- * lerped toward the cursor each frame (not snapped) for a genuinely smooth,
- * weighted parallax instead of a jumpy one.
- */
-function StarField({ mouseX, mouseY }) {
-  const canvasRef = useRef(null);
-  const starsRef = useRef([]);
-  const rafRef = useRef(null);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let curCx = 0;
-    let curCy = 0;
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      curCx = width / 2;
-      curCy = height / 2;
-
-      const density = Math.min(
-        2200,
-        Math.max(800, Math.floor((width * height) / 500)),
-      );
-      starsRef.current = Array.from({ length: density }, () => ({
-        x: (Math.random() - 0.5) * 2,
-        y: (Math.random() - 0.5) * 2,
-        z: Math.random(),
-        hue: Math.random() > 0.8 ? "165,230,255" : "255,255,255",
-      }));
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      const targetCx = width / 2 + (mouseX.get() || 0) * 50;
-      const targetCy = height / 2 + (mouseY.get() || 0) * 50;
-      curCx += (targetCx - curCx) * 0.05;
-      curCy += (targetCy - curCy) * 0.05;
-
-      const focal = width * 0.85;
-
-      for (const star of starsRef.current) {
-        if (!reducedMotion) {
-          star.z -= 0.0016;
-          if (star.z <= 0.02) {
-            star.x = (Math.random() - 0.5) * 2;
-            star.y = (Math.random() - 0.5) * 2;
-            star.z = 1;
-          }
-        }
-        const sx = curCx + (star.x * focal) / star.z;
-        const sy = curCy + (star.y * focal) / star.z;
-        if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20)
-          continue;
-        const depth = 1 - star.z;
-        const size = Math.max(depth * 2.2, 0.35);
-        const opacity = Math.min(1, depth * 1.4);
-        ctx.beginPath();
-        ctx.arc(sx, sy, size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${star.hue},${opacity})`;
-        ctx.fill();
-      }
-
-      rafRef.current = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [reducedMotion, mouseX, mouseY]);
-
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
-}
 
 export default function Hero() {
   const sectionRef = useRef(null);
@@ -186,16 +77,16 @@ export default function Hero() {
       className="relative w-full min-h-screen overflow-hidden"
     >
       {/* Base of deep space */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#020308] via-[#04060e] to-[#08080d]" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#020308] via-[#04060e] to-[#08080d]" />
 
       {/* Ambient nebula, brand-aligned cyan / blue / purple, drifting slowly */}
       <motion.div
-        className="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-cyan-500/10 blur-[130px]"
+        className="absolute -top-40 -left-32 w-136 h-136 rounded-full bg-cyan-500/10 blur-[130px]"
         animate={{ x: [0, 30, 0], y: [0, 24, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-purple-600/10 blur-[130px]"
+        className="absolute top-1/3 -right-40 w-120 h-120 rounded-full bg-purple-600/10 blur-[130px]"
         animate={{ x: [0, -24, 0], y: [0, 20, 0] }}
         transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -206,9 +97,9 @@ export default function Hero() {
       </motion.div>
 
       {/* Occasional shooting stars */}
-      <span className="shooting-star absolute top-[18%] left-[65%] w-16 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+      <span className="shooting-star absolute top-[18%] left-[65%] w-16 h-px bg-linear-to-r from-transparent via-white to-transparent" />
       <span
-        className="shooting-star absolute top-[60%] left-[80%] w-12 h-px bg-gradient-to-r from-transparent via-white to-transparent"
+        className="shooting-star absolute top-[60%] left-[80%] w-12 h-px bg-linear-to-r from-transparent via-white to-transparent"
         style={{ animationDelay: "3.6s" }}
       />
 
@@ -225,7 +116,7 @@ export default function Hero() {
           className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96"
           style={{ perspective: "1000px" }}
         >
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-400/20 via-blue-500/10 to-purple-600/20 blur-2xl" />
+          <div className="absolute inset-0 rounded-full bg-linear-to-br from-cyan-400/20 via-blue-500/10 to-purple-600/20 blur-2xl" />
           <div className="halo-spin absolute inset-3 rounded-full border border-cyan-300/20" />
 
           <motion.div
@@ -326,9 +217,9 @@ export default function Hero() {
             href="https://drive.google.com/drive/folders/1BN19cZinHWzRGpyarn03PJ4Pv9PYBBM0?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 overflow-hidden px-6 py-3 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 text-white rounded-full shadow-lg shadow-blue-500/20 hover:scale-105 transition-transform duration-500 ease-out font-medium"
+            className="group relative inline-flex items-center gap-2 overflow-hidden px-6 py-3 bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 text-white rounded-full shadow-lg shadow-blue-500/20 hover:scale-105 transition-transform duration-500 ease-out font-medium"
           >
-            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
             <Download className="w-4 h-4 relative" />
             <span className="relative">Resume</span>
           </a>

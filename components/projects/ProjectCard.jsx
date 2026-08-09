@@ -9,7 +9,7 @@ const ProjectCard = ({ project }) => {
   return (
     <div
       onClick={() => router.push(`/projects/${project.id}`)}
-      className="group relative cursor-pointer rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+      className="group relative cursor-pointer rounded-3xl overflow-hidden border border-white/10 bg-white/3 hover:bg-white/6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
     >
       {/* Thumbnail */}
       <div className="relative h-48 overflow-hidden">

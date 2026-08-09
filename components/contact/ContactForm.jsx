@@ -189,9 +189,9 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="group relative w-full md:w-auto px-8 py-3 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-white/10 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
+          className="group relative w-full md:w-auto px-8 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-white/10 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
         >
-          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-white/0 via-white/0 to-white/0 group-hover:from-white/5 group-hover:via-white/10 group-hover:to-white/5 transition-all duration-500" />
+          <span className="absolute inset-0 rounded-full bg-linear-to-r from-white/0 via-white/0 to-white/0 group-hover:from-white/5 group-hover:via-white/10 group-hover:to-white/5 transition-all duration-500" />
 
           {status === "loading" ? (
             <>
