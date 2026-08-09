@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
 const CANONICAL_HOST = "hemax.is-a.dev";
 const OLD_HOSTS = ["hemax.vercel.app"];
 
-export function middleware(request) {
+export function proxy(request) {
   const host = request.headers.get("host") || "";
 
   if (OLD_HOSTS.includes(host)) {
