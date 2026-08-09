@@ -2,10 +2,10 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
-import { customImages } from "./homePageData";
-import Intro from "@/components/intro";
-import Timeline from "@/components/timelines/timeline";
-import Projects from "@/components/projects.jsx";
+import { customImages } from "@/data/home";
+import Hero from "@/components/sections/Hero";
+import Timeline from "@/components/sections/Timeline";
+import ProjectsSection from "@/components/sections/ProjectsSection";
 import Snowfall from "react-snowfall";
 
 // Dynamically import components with SSR disabled to prevent hydration errors
@@ -41,19 +41,19 @@ export default function Home() {
         {isMounted && (
           <Particles
             className="absolute inset-0 z-0"
-            quantity={1000}
+            quantity={500}
             ease={80}
             color={"#ffffff"}
             refresh
           />
         )}
 
-        {/* intro */}
-        <Intro />
+        {/* Hero section */}
+        <Hero />
 
         {/* Skill Planet */}
         <div className="mt-10 text-center z-10">
-          <h2 className="inline-block text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500">
+          <h2 className="inline-block text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-indigo-400 via-purple-500 to-pink-500">
             Skill Planet
           </h2>
           <p className="text-gray-300 mt-2 text-sm md:text-base italic">
@@ -62,26 +62,26 @@ export default function Home() {
         </div>
         <IconCloud customImages={customImages} />
 
-        {/* My Journey */}
-        <div className="mt-20 z-10 px-4 md:px-10 w-full max-w-5xl">
-          <div className="text-center">
-            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500">
-              My Journey
-            </h2>
-          </div>
-
-          <Timeline />
-        </div>
-
         {/* Projects */}
         <div
           id="projects"
           className="my-20 z-10 px-4 w-full max-w-6xl justify-center text-center"
         >
-          <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-purple-500">
+          <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-yellow-400 via-orange-500 to-pink-500">
             Projects
           </h2>
-          <Projects />
+          <ProjectsSection />
+        </div>
+
+        {/* My Journey */}
+        <div className="mt-20 z-10 px-4 md:px-10 w-full max-w-5xl">
+          <div className="text-center">
+            <h2 className="inline-block p-4 text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-sky-400 via-blue-500 to-purple-500 ">
+              My Journey
+            </h2>
+          </div>
+
+          <Timeline />
         </div>
 
         {/* Social Nebula */}

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Particles from "@/components/ui/particles";
-import { achievements, certificationBadges } from "./aboutPageData";
+import { achievements, certificationBadges } from "@/data/about";
 
 // Counter component for animating numbers
 const AnimatedCounter = ({ end, suffix, textColor, duration = 2000 }) => {
@@ -64,7 +64,7 @@ const About = () => {
       {/* Particles Background */}
       <Particles
         className="absolute inset-0 z-0"
-        quantity={300}
+        quantity={200}
         ease={80}
         color={"#ffffff"}
         refresh
@@ -74,24 +74,34 @@ const About = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-8 pt-40 pb-20 space-y-24">
         {/* About Me Section */}
         <section id="about-me" className="space-y-6">
-          <h2 className="inline-block text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-500 to-teal-600 bg-clip-text text-transparent">
+          <h1 className="inline-block text-4xl font-bold bg-linear-to-r from-blue-400 via-cyan-500 to-teal-600 bg-clip-text text-transparent">
             About Me
-          </h2>
-          <div className="p-6 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+          </h1>
+          <div className="p-6 rounded-2xl backdrop-blur-xl bg-linear-to-br from-white/5 to-white/0 border border-white/10 space-y-4">
             <p className="text-gray-300 text-lg leading-relaxed">
               I'm <strong className="text-cyan-400">Hemax Patel</strong>, a
-              passionate full-stack developer and cloud computing enthusiast. I
-              love building scalable web apps, solving real-world problems, and
-              exploring modern technologies like Next.js, AWS, etc. I've worked
-              on live projects, participated in tech communities, and
-              continuously strive to improve my problem solving skills.
+              builder and problem solver at heart. I work end to end — from the
+              database up to the interface — and I'm currently expanding into{" "}
+              <strong className="text-white">DevOps and cloud</strong>. I care
+              less about chasing every new framework and more about shipping
+              things people actually use.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              <strong className="text-white">PANKH</strong>, an event and club
+              management platform I built, now runs for over{" "}
+              <strong className="text-white">1,000 students and faculty</strong>{" "}
+              at my college — that's the kind of real-world impact I aim for
+              with everything I build. I keep my problem-solving sharp on{" "}
+              <strong className="text-white">LeetCode and HackerRank</strong>,
+              and I'd rather build a working prototype than talk theory —
+              practical, execution-first is how I like to operate.
             </p>
           </div>
         </section>
 
         {/* Achievements Section */}
         <section id="achievements" className="space-y-6">
-          <h2 className="inline-block text-4xl font-bold bg-gradient-to-r from-yellow-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
+          <h2 className="inline-block text-4xl font-bold bg-linear-to-r from-yellow-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
             Achievements & Stats
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -101,13 +111,13 @@ const About = () => {
                 href={achievement.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative p-8 rounded-2xl backdrop-blur-xl bg-gradient-to-br ${achievement.color} border ${achievement.borderColor} shadow-xl hover:shadow-2xl ${achievement.hoverGlow} transition-all duration-500 hover:scale-105 overflow-hidden cursor-pointer`}
+                className={`group relative p-8 rounded-3xl backdrop-blur-xl bg-linear-to-br ${achievement.color} border ${achievement.borderColor} shadow-xl hover:shadow-2xl ${achievement.hoverGlow} transition-all duration-500 hover:scale-105 overflow-hidden cursor-pointer`}
               >
                 {/* Animated background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-linear-to-br from-white/5 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Glow effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-white/10 via-white/5 to-white/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
+                <div className="absolute -inset-1 bg-linear-to-r from-white/10 via-white/5 to-white/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
 
                 <div className="relative z-10 flex flex-col items-center text-center space-y-4">
                   {/* Animated Stat Number - Large and Bold */}
@@ -139,7 +149,7 @@ const About = () => {
 
         {/* Certifications Section */}
         <section id="certifications" className="space-y-6">
-          <h2 className="inline-block text-4xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+          <h2 className="inline-block text-4xl font-bold bg-linear-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
             Certifications and Badges
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -149,13 +159,13 @@ const About = () => {
                 href={cert.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col items-center justify-center p-6 rounded-2xl backdrop-blur-xl bg-gradient-to-br from-white/10 via-white/5 to-transparent border border-white/20 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-500 hover:scale-105 hover:border-cyan-400/50 overflow-hidden cursor-pointer"
+                className="group relative flex flex-col items-center justify-center p-6 rounded-3xl backdrop-blur-xl bg-linear-to-br from-white/10 via-white/5 to-transparent border border-white/20 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-500 hover:scale-105 hover:border-cyan-400/50 overflow-hidden cursor-pointer"
               >
                 {/* Liquid glass shimmer effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-linear-to-br from-cyan-400/10 via-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Animated glow */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/20 via-blue-500/20 to-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+                <div className="absolute -inset-1 bg-linear-to-r from-cyan-400/20 via-blue-500/20 to-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
 
                 <div className="relative z-10">
                   <img
@@ -178,13 +188,13 @@ const About = () => {
         <div className="flex justify-center">
           <button
             onClick={() => router.push("/")}
-            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
+            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
           >
             <span className="flex items-center gap-2">
-              <span className="group-hover:-translate-x-1 transition-transform duration-300">
+              {/* <span className="group-hover:-translate-x-1 transition-transform duration-300">
                 ←
-              </span>
-              Back to Home
+              </span> */}
+              Home
             </span>
           </button>
         </div>
