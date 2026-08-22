@@ -96,13 +96,6 @@ export default function Hero() {
         <StarField mouseX={mx} mouseY={my} />
       </motion.div>
 
-      {/* Occasional shooting stars */}
-      <span className="shooting-star absolute top-[18%] left-[65%] w-16 h-px bg-linear-to-r from-transparent via-white to-transparent" />
-      <span
-        className="shooting-star absolute top-[60%] left-[80%] w-12 h-px bg-linear-to-r from-transparent via-white to-transparent"
-        style={{ animationDelay: "3.6s" }}
-      />
-
       {/* Foreground — cinematic, centered, moves/fades on scroll for a layered exit */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}

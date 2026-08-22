@@ -6,6 +6,7 @@ import { customImages } from "@/data/home";
 import Hero from "@/components/sections/Hero";
 import Timeline from "@/components/sections/Timeline";
 import ProjectsSection from "@/components/sections/ProjectsSection";
+import RocketFlyer from "@/components/layout/RocketFlyer";
 import Snowfall from "react-snowfall";
 
 // Dynamically import components with SSR disabled to prevent hydration errors
@@ -36,6 +37,9 @@ export default function Home() {
       <div className="relative w-full flex flex-col items-center justify-start overflow-hidden bg-foreground md:shadow-xl min-h-screen">
         {/* Snowfall effect */}
         {/* <Snowfall color="white" snowflakeCount={200} /> */}
+
+        {/* Rocket: flies from Timeline (page end) straight up to page start, loops */}
+        <RocketFlyer />
 
         {/* particles bg*/}
         {isMounted && (

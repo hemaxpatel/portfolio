@@ -68,7 +68,8 @@ export const metadata = {
     locale: "en_US",
     url: "https://hemax.is-a.dev",
     siteName: "Hemax Patel Portfolio",
-    title: "Hemax Patel | Space Theme Developer Portfolio with Cosmic Animations",
+    title:
+      "Hemax Patel | Space Theme Developer Portfolio with Cosmic Animations",
     description:
       "Experience an immersive space-themed developer portfolio featuring particle effects, cosmic animations, and 3D elements. Full Stack Developer specializing in React, Next.js, Node.js with stunning visual design.",
     images: [
@@ -112,7 +113,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Hemax Patel",
-    url: "https://hemax.is-a.dev",   // ← was hemax.vercel.app
+    url: "https://hemax.is-a.dev", // ← was hemax.vercel.app
     jobTitle: "Full Stack Developer",
     description:
       "Full Stack Developer with a space-themed interactive portfolio featuring cosmic animations, particle effects, and 3D elements. Specializing in React, Next.js, Node.js, .NET Core and cloud technologies",
@@ -123,10 +124,21 @@ export default function RootLayout({ children }) {
       "https://www.hackerrank.com/profile/hemaxpatel",
     ],
     knowsAbout: [
-      "JavaScript", "TypeScript", "React", "Next.js", "Node.js",
-      "MongoDB", "PostgreSQL", "AWS", "Google Cloud",
-      "Full Stack Development", "Framer Motion", "Three.js",
-      "3D Animations", "Particle Effects", "Interactive UI Design",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "MongoDB",
+      "PostgreSQL",
+      "AWS",
+      "Google Cloud",
+      "Full Stack Development",
+      "Framer Motion",
+      "Three.js",
+      "3D Animations",
+      "Particle Effects",
+      "Interactive UI Design",
     ],
   };
 
@@ -136,7 +148,8 @@ export default function RootLayout({ children }) {
     "@type": "WebSite",
     name: "Hemax Patel Portfolio",
     url: "https://hemax.is-a.dev",
-    description: "Space-themed developer portfolio of Hemax Patel, Full Stack Developer.",
+    description:
+      "Space-themed developer portfolio of Hemax Patel, Full Stack Developer.",
   };
 
   return (
@@ -152,7 +165,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <Navbar />
         {children}
         <Analytics />
