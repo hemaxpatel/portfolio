@@ -3,10 +3,9 @@ const achievements = [
     title: "HackerRank Stars",
     description: "Problem Solving Excellence",
     stat: 5,
-    suffix: "⭐",
-    color: "from-yellow-500/20 to-orange-500/20",
+    suffix: "★",
+    color: "from-yellow-500/10 to-orange-500/10",
     borderColor: "border-yellow-500/30",
-    hoverGlow: "hover:shadow-yellow-500/20",
     textColor: "text-yellow-400",
     url: "https://www.hackerrank.com/profile/hemaxpatel",
   },
@@ -15,9 +14,8 @@ const achievements = [
     description: "Solved across platforms",
     stat: 250,
     suffix: "+",
-    color: "from-green-500/20 to-emerald-500/20",
+    color: "from-green-500/10 to-emerald-500/10",
     borderColor: "border-green-500/30",
-    hoverGlow: "hover:shadow-green-500/20",
     textColor: "text-green-400",
     url: "https://leetcode.com/u/hemaxpatel/",
   },
@@ -26,9 +24,8 @@ const achievements = [
     description: "Built from scratch",
     stat: 10,
     suffix: "+",
-    color: "from-cyan-500/20 to-teal-500/20",
+    color: "from-cyan-500/10 to-teal-500/10",
     borderColor: "border-cyan-500/30",
-    hoverGlow: "hover:shadow-cyan-500/20",
     textColor: "text-cyan-400",
     url: "https://github.com/hemaxpatel",
   },
@@ -37,9 +34,8 @@ const achievements = [
     description: "Skill badges earned",
     stat: 30,
     suffix: "+",
-    color: "from-blue-500/20 to-cyan-500/20",
+    color: "from-blue-500/10 to-cyan-500/10",
     borderColor: "border-blue-500/30",
-    hoverGlow: "hover:shadow-blue-500/20",
     textColor: "text-blue-400",
     url: "https://www.skills.google/public_profiles/444b90fd-6496-431d-bf77-99290f5912ee",
   },
@@ -48,9 +44,8 @@ const achievements = [
     description: "Trophies & badges",
     stat: 200,
     suffix: "+",
-    color: "from-purple-500/20 to-pink-500/20",
+    color: "from-purple-500/10 to-pink-500/10",
     borderColor: "border-purple-500/30",
-    hoverGlow: "hover:shadow-purple-500/20",
     textColor: "text-purple-400",
     url: "https://learn.microsoft.com/en-us/users/hemaxpatel",
   },
@@ -68,6 +63,12 @@ const certificationBadges = [
     image: "/badges/azure-fundamentals.png",
     verifyUrl:
       "https://learn.microsoft.com/en-us/users/hemaxpatel/credentials/8de93b7ea37caa58",
+  },
+  {
+    name: "Claude Certified Architect Foundations",
+    image: "/badges/claude-certified-architect-foundations.png",
+    verifyUrl:
+      "https://www.credly.com/badges/90f6dc05-eb68-4bf0-8b5a-dc358541f582/public_url",
   },
   {
     name: "Google Cloud Computing Foundations",
@@ -92,12 +93,12 @@ const certificationBadges = [
     verifyUrl:
       "https://learn.microsoft.com/en-us/users/hemaxpatel/credentials/4995f1dd8896e2b5",
   },
-  {
-    name: "Postman API Fundamentals Student Expert",
-    image: "/badges/postman-api-fundamentals.png",
-    verifyUrl:
-      "https://badges.parchment.com/public/assertions/CuGHr3xcRdGglt26Xs4Ddw?identity__email=hemaxpatel3124@gmail.com",
-  },
+  // {
+  //   name: "Postman API Fundamentals Student Expert",
+  //   image: "/badges/postman-api-fundamentals.png",
+  //   verifyUrl:
+  //     "https://badges.parchment.com/public/assertions/CuGHr3xcRdGglt26Xs4Ddw?identity__email=hemaxpatel3124@gmail.com",
+  // },
 ];
 
 export { achievements, certificationBadges };

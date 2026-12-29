@@ -36,7 +36,7 @@ function hexToRgb(hex) {
 
 const Particles = ({
   className = "",
-  quantity = 100,
+  quantity = null,
   staticity = 50,
   ease = 50,
   size = 0.4,
@@ -82,7 +82,7 @@ const Particles = ({
       if (rafID.current != null) window.cancelAnimationFrame(rafID.current);
       resizeObserver.disconnect();
     };
-  }, [color]);
+  }, [color, quantity]);
 
   useEffect(() => {
     onMouseMove();
@@ -90,7 +90,7 @@ const Particles = ({
 
   useEffect(() => {
     initCanvas();
-  }, [refresh]);
+  }, [refresh, quantity]);
 
   const initCanvas = () => {
     resizeCanvas();
@@ -128,11 +128,17 @@ const Particles = ({
 
       // Re-generate particles
       circles.current = [];
-      for (let i = 0; i < quantity; i++) {
+      for (let i = 0; i < particleCount(); i++) {
         const circle = circleParams();
         drawCircle(circle);
       }
     }
+  };
+
+  const particleCount = () => {
+    if (Number.isFinite(quantity) && quantity > 0) return Math.floor(quantity);
+    const { w, h } = canvasSize.current;
+    return Math.min(1500, Math.max(200, Math.ceil((w * h) / 8000)));
   };
 
   const circleParams = () => {
@@ -189,7 +195,7 @@ const Particles = ({
 
   const drawParticles = () => {
     clearContext();
-    for (let i = 0; i < quantity; i++) {
+    for (let i = 0; i < particleCount(); i++) {
       const circle = circleParams();
       drawCircle(circle);
     }

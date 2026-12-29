@@ -73,7 +73,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="relative rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl overflow-hidden">
+    <div className="relative rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 shadow-md overflow-hidden">
       {/* Console header bar */}
       <div className="flex items-center justify-between px-6 py-3 border-b border-white/10 bg-white/5">
         <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function ContactForm() {
             value={form.message}
             onChange={handleChange}
             placeholder="Tell me a bit about your project or idea..."
-            className="w-full px-4 py-3 rounded-3xl bg-black/30 border border-white/10 text-white placeholder:text-gray-600 focus:outline-none focus:border-white/60 focus:ring-1 focus:ring-white/30 transition-colors duration-300 resize-none"
+            className="w-full px-4 py-3 rounded-2xl bg-black/30 border border-white/10 text-white placeholder:text-gray-600 focus:outline-none focus:border-white/60 focus:ring-1 focus:ring-white/30 transition-colors duration-300 resize-none"
           />
         </div>
 
@@ -189,10 +189,8 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="group relative w-full md:w-auto px-8 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-white/10 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
+          className="group relative w-full md:w-auto px-8 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06] hover:shadow-sm disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
         >
-          <span className="absolute inset-0 rounded-full bg-linear-to-r from-white/0 via-white/0 to-white/0 group-hover:from-white/5 group-hover:via-white/10 group-hover:to-white/5 transition-all duration-500" />
-
           {status === "loading" ? (
             <>
               <Loader2 className="relative w-4 h-4 animate-spin" />

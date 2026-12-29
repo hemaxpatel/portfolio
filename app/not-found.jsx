@@ -1,20 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Particles from "@/components/ui/particles";
 
 export default function NotFound() {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen w-full bg-foreground text-white text-center px-6 overflow-hidden">
-      {/* particles bg */}
-      <Particles
-        className="absolute inset-0 z-0"
-        quantity={150}
-        ease={80}
-        color={"#ffffff"}
-        refresh
-      />
-
+    <div className="relative z-10 flex flex-col items-center justify-center min-h-screen w-full text-white text-center px-6 overflow-hidden">
       <div className="relative z-10 flex flex-col items-center space-y-6">
         {/* Radar screen searching for a signal */}
         <div className="relative w-60 h-60 flex items-center justify-center mb-2">
@@ -44,7 +34,7 @@ export default function NotFound() {
           />
 
           {/* Center dot — green glow */}
-          <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]" />
+          <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.45)]" />
         </div>
 
         <span className="text-sm font-mono tracking-[0.3em] text-red-400/60 uppercase">
@@ -78,11 +68,9 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="group inline-block mt-2 px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
+          className="group inline-block mt-2 px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-sm transition-all duration-300 hover:scale-105 backdrop-blur-sm"
         >
-          <span className="flex items-center gap-2">
-            Fly back Home
-          </span>
+          <span className="flex items-center gap-2">Fly back Home</span>
         </Link>
       </div>
     </div>
