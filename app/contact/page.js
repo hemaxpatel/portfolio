@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Satellite, CalendarClock, X } from "lucide-react";
-import Particles from "@/components/ui/particles";
 import ContactForm from "@/components/contact/ContactForm";
 import { contactInfo } from "@/data/contact";
 import { socialLinks } from "@/data/social";
@@ -32,16 +31,7 @@ const Contact = () => {
   }, [showBooking]);
 
   return (
-    <div className="relative w-full min-h-screen bg-foreground overflow-hidden">
-      {/* Particles Background */}
-      <Particles
-        className="absolute inset-0 z-0"
-        quantity={150}
-        ease={80}
-        color={"#ffffff"}
-        refresh
-      />
-
+    <div className="relative z-10 w-full min-h-screen overflow-hidden">
       {/* Content Container */}
       <div className="relative z-10 max-w-6xl mx-auto px-8 pt-40 pb-20 space-y-16">
         {/* Header */}
@@ -60,20 +50,17 @@ const Contact = () => {
           <br />
 
           <h1 className="inline-block text-4xl md:text-5xl font-bold bg-linear-to-r from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
-            Let's Connect
+            Let&apos;s Connect
           </h1>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
             Got a project, an opportunity, or just want to say hi? Drop a
-            message below and I'll get back to you as soon as I can.
+            message below and I&apos;ll get back to you as soon as I can.
           </p>
         </section>
 
         {/* Book a Call CTA */}
         <section className="relative">
-          <div className="relative rounded-3xl border border-white/10 bg-white/3 backdrop-blur-xl p-8 md:p-10 overflow-hidden">
-            {/* soft ambient glow */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
+          <div className="relative rounded-2xl border border-white/10 bg-white/3 backdrop-blur-xl p-8 md:p-10 overflow-hidden">
 
             <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-center md:text-left">
@@ -81,17 +68,16 @@ const Contact = () => {
                   Prefer to talk it through?
                 </h3>
                 <p className="text-gray-400 max-w-md">
-                  Book a free 30-minute call and let's discuss your project,
+                  Book a free 30-minute call and let&apos;s discuss your project,
                   idea, or opportunity directly — no forms, just a conversation.
                 </p>
               </div>
 
               <button
                 onClick={() => setShowBooking(true)}
-                className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/6 hover:shadow-lg hover:shadow-cyan-500/10 shrink-0"
+                className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm text-white font-medium overflow-hidden transition-all duration-300 hover:bg-white/6 hover:border-white/20 hover:shadow-sm shrink-0"
               >
-                <span className="absolute inset-0 rounded-full bg-linear-to-r from-cyan-400/0 via-blue-400/0 to-purple-400/0 group-hover:from-cyan-400/10 group-hover:via-blue-400/10 group-hover:to-purple-400/10 transition-all duration-500" />
-                <CalendarClock className="w-4 h-4 relative text-cyan-300 group-hover:text-cyan-200 transition-colors duration-300" />
+                <CalendarClock className="w-4 h-4 relative text-gray-300 group-hover:text-white transition-colors duration-300" />
                 <span className="relative">Book a Call</span>
               </button>
             </div>
@@ -109,19 +95,15 @@ const Contact = () => {
                   href={info.href}
                   target={info.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className={`group flex items-center gap-4 p-4 rounded-full border border-white/10 bg-white/3 backdrop-blur-md hover:bg-white/6 transition-all duration-300 ${info.hoverBorder}`}
+                  className="group flex items-center gap-4 p-4 rounded-full border border-white/10 bg-white/3 backdrop-blur-sm hover:bg-white/6 transition-all duration-300"
                 >
-                  <div
-                    className={`w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 transition-colors duration-300 ${info.hoverBg}`}
-                  >
+                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 transition-colors duration-300">
                     <info.icon className={`w-5 h-5 ${info.color}`} />
                   </div>
 
                   <div className="min-w-0">
                     <div className="text-sm text-gray-500">{info.label}</div>
-                    <div
-                      className={`text-white font-medium truncate transition-colors duration-300 ${info.hoverText}`}
-                    >
+                    <div className="text-white font-medium truncate transition-colors duration-300">
                       {info.value}
                     </div>
                   </div>
@@ -143,7 +125,7 @@ const Contact = () => {
                     aria-label={link.label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-12 h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:border-white/30 ${link.hoverColor}`}
+                    className="w-12 h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:border-white/30"
                   >
                     <link.icon className="w-6 h-6" />
                   </a>
@@ -161,12 +143,9 @@ const Contact = () => {
         <div className="flex justify-center">
           <button
             onClick={() => router.push("/")}
-            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-lg hover:shadow-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-xl"
+            className="group px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold border border-white/20 hover:border-white/40 shadow-sm transition-all duration-300 hover:scale-105 backdrop-blur-sm"
           >
             <span className="flex items-center gap-2">
-              {/* <span className="group-hover:-translate-x-1 transition-transform duration-300">
-                ←
-              </span> */}
               Home
             </span>
           </button>

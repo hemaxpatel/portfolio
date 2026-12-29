@@ -1,5 +1,4 @@
 "use client";
-import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
 import { customImages } from "@/data/home";
@@ -10,47 +9,19 @@ import RocketFlyer from "@/components/layout/RocketFlyer";
 import Snowfall from "react-snowfall";
 
 // Dynamically import components with SSR disabled to prevent hydration errors
-const Particles = dynamic(() => import("@/components/ui/particles"), {
-  ssr: false,
-});
 const IconCloud = dynamic(() => import("@/components/ui/icon-cloud"), {
   ssr: false,
 });
 
 export default function Home() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // particles
-  // const { resolvedTheme } = useTheme();
-  // const [color, setColor] = useState("#ffffff");
-
-  // useEffect(() => {
-  //   setColor(resolvedTheme === "dark" ? "#ffffff" : "#000000");
-  // }, [resolvedTheme]);
-
   return (
     <>
-      <div className="relative w-full flex flex-col items-center justify-start overflow-hidden bg-foreground md:shadow-xl min-h-screen">
+      <div className="relative z-10 w-full flex flex-col items-center justify-start overflow-hidden min-h-screen">
         {/* Snowfall effect */}
         {/* <Snowfall color="white" snowflakeCount={200} /> */}
 
         {/* Rocket: flies from Timeline (page end) straight up to page start, loops */}
         <RocketFlyer />
-
-        {/* particles bg*/}
-        {isMounted && (
-          <Particles
-            className="absolute inset-0 z-0"
-            quantity={500}
-            ease={80}
-            color={"#ffffff"}
-            refresh
-          />
-        )}
 
         {/* Hero section */}
         <Hero />

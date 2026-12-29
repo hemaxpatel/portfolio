@@ -16,12 +16,12 @@ const Loading = () => {
 
           {/* Rocket fixed at the top — right where the trail ends brightest */}
           <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-            <Rocket className="w-9 h-9 text-white rotate-45 drop-shadow-[0_0_10px_rgba(250,204,21,0.9)]" />
+            <Rocket className="w-9 h-9 text-white rotate-45 drop-shadow-[0_0_6px_rgba(250,204,21,0.45)]" />
           </div>
         </div>
 
         {/* Center core */}
-        <div className="w-3 h-3 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 shadow-[0_0_12px_rgba(250,204,21,0.8)]" />
+        <div className="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(250,204,21,0.45)]" />
       </div>
 
       <p className="mt-8 text-lg text-yellow-300 font-medium tracking-wide text-center">

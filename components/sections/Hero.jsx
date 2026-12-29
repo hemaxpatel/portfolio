@@ -10,9 +10,15 @@ import {
   useTransform,
 } from "framer-motion";
 import { ChevronDown, Download, ArrowRight } from "lucide-react";
+import { Space_Grotesk } from "next/font/google";
 import astronautImg from "@/public/astronaut.png";
 import { roles } from "@/data/home";
 import StarField from "@/components/layout/StarField";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
 
 const EASE = [0.16, 1, 0.3, 1]; // smooth "expo-out" feel used across every entrance
 
@@ -76,22 +82,9 @@ export default function Hero() {
       onMouseLeave={resetMouse}
       className="relative w-full min-h-screen overflow-hidden"
     >
-      {/* Base of deep space */}
+      {/* Deep-space base — sits over the global starfield */}
       <div className="absolute inset-0 bg-linear-to-b from-[#020308] via-[#04060e] to-[#08080d]" />
 
-      {/* Ambient nebula, brand-aligned cyan / blue / purple, drifting slowly */}
-      <motion.div
-        className="absolute -top-40 -left-32 w-136 h-136 rounded-full bg-cyan-500/10 blur-[130px]"
-        animate={{ x: [0, 30, 0], y: [0, 24, 0] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute top-1/3 -right-40 w-120 h-120 rounded-full bg-purple-600/10 blur-[130px]"
-        animate={{ x: [0, -24, 0], y: [0, 20, 0] }}
-        transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Depth starfield, drifts slower than content on scroll */}
       <motion.div style={{ y: bgY }} className="absolute inset-0">
         <StarField mouseX={mx} mouseY={my} />
       </motion.div>
@@ -99,57 +92,17 @@ export default function Hero() {
       {/* Foreground — cinematic, centered, moves/fades on scroll for a layered exit */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-20 min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 sm:pt-24 pb-14 gap-5 sm:gap-7"
+        className="relative z-20 min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-12 sm:pb-16"
       >
-        {/* Astronaut, mouse-tilted in real 3D, floating */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.06 }}
-          animate={mounted ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1, ease: EASE }}
-          className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96"
-          style={{ perspective: "1000px" }}
-        >
-          <div className="absolute inset-0 rounded-full bg-linear-to-br from-cyan-400/20 via-blue-500/10 to-purple-600/20 blur-2xl" />
-          <div className="halo-spin absolute inset-3 rounded-full border border-cyan-300/20" />
-
-          <motion.div
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        {/* Poster stack: filled name (z-0) → big astronaut (z-10) → outlined name (z-20) */}
+        <div className="relative w-full h-96 sm:h-108 md:h-120 lg:h-128 xl:h-144 flex items-center justify-center">
+          {/* Layer 1: Solid filled name behind astronaut */}
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={mounted ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+            className={`${spaceGrotesk.className} relative z-0 text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[1.02] tracking-normal whitespace-nowrap select-none`}
           >
-            <Image
-              src={astronautImg}
-              alt="Astronaut floating in deep space"
-              width={500}
-              height={500}
-              priority
-              className="w-[85%] h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-            />
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={mounted ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-        >
-          <p className="text-lg sm:text-xl text-white/70 mb-1">
-            <motion.span
-              className="inline-block mr-1.5 origin-[70%_70%]"
-              animate={{ rotate: [0, 18, -12, 18, -4, 10, 0] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                repeatDelay: 2,
-                ease: "easeInOut",
-              }}
-            >
-              👋
-            </motion.span>
-            Hello! I&apos;m
-          </p>
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.02] tracking-tight">
             <span className="text-white/90">Hemax </span>
             <span
               style={{
@@ -164,55 +117,115 @@ export default function Hero() {
             >
               Patel
             </span>
-            {/* <span
+            <span className="sr-only">
+              {roles.join(" · ")} — Full Stack Developer specializing in React,
+              Next.js, Node.js, and .NET Core
+            </span>
+          </motion.h1>
+
+          {/* Layer 2: Big astronaut, mouse-tilted in real 3D, floating in front of solid name */}
+          <motion.div
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={mounted ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 1, ease: EASE }}
+            className="absolute inset-x-0 bottom-0 mx-auto z-10 h-full aspect-2/3 pointer-events-none select-none"
+            style={{
+              perspective: "1000px",
+              maskImage:
+                "linear-gradient(to bottom, black 72%, transparent 98%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 72%, transparent 98%)",
+            }}
+          >
+            <motion.div
+              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="w-full h-full flex items-center justify-center"
+            >
+              <Image
+                src={astronautImg}
+                alt="Astronaut floating in deep space"
+                width={1024}
+                height={1536}
+                priority
+                className="w-full h-full object-contain drop-shadow-[0_16px_32px_rgba(0,0,0,0.55)]"
+              />
+            </motion.div>
+          </motion.div>
+
+          {/* Layer 3: Outlined name border in front of astronaut */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 16 }}
+            animate={mounted ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+            className={`${spaceGrotesk.className} absolute z-20 mix-blend-screen text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[1.02] tracking-normal whitespace-nowrap pointer-events-none select-none`}
+          >
+            <span
               style={{
-                backgroundImage:
-                  "linear-gradient(90deg, #a855f7 0%, #3b82f6 50%, #22d3ee 100%)",
-                backgroundSize: "100% auto",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                WebkitTextFillColor: "transparent",
+                color: "#000000",
+                WebkitTextFillColor: "#000000",
+                WebkitTextStroke: "3px rgba(255, 255, 255, 0.78)",
+                paintOrder: "stroke fill",
               }}
             >
               Hemax{" "}
             </span>
-            <span className="text-white/90">Patel</span> */}
-            <p className="sr-only">
-              {roles.join(" · ")} — Full Stack Developer specializing in React,
-              Next.js, Node.js, and .NET Core
-            </p>
-          </h1>
+            <span
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #22d3ee 0%, #3b82f6 50%, #a855f7 100%)",
+                backgroundSize: "100% auto",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "#000000",
+                WebkitTextFillColor: "#000000",
+                WebkitTextStroke: "3px transparent",
+                paintOrder: "stroke fill",
+              }}
+            >
+              Patel
+            </span>
+          </motion.div>
+        </div>
 
-          <div className="h-8 flex items-center justify-center font-mono text-base md:text-lg text-cyan-300 mt-3">
-            <span className="text-white/30 mr-2">&gt;</span>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={roles[roleIndex]}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                {roles[roleIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={mounted ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+          className="relative z-30 -mt-4 sm:-mt-6 h-8 flex items-center justify-center font-mono text-base md:text-lg text-cyan-300"
+        >
+          <span className="text-white/30 mr-2">&gt;</span>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={roles[roleIndex]}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              {roles[roleIndex]}
+            </motion.span>
+          </AnimatePresence>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={mounted ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-          className="flex flex-wrap items-center justify-center gap-4"
+          className="relative z-30 mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-4"
         >
           <a
             href="https://drive.google.com/drive/folders/1BN19cZinHWzRGpyarn03PJ4Pv9PYBBM0?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 overflow-hidden px-6 py-3 bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 text-white rounded-full shadow-lg shadow-blue-500/20 hover:scale-105 transition-transform duration-500 ease-out font-medium"
+            className="group relative inline-flex items-center gap-2 overflow-hidden px-6 py-3 bg-linear-to-r from-cyan-500 to-blue-600 text-white rounded-full shadow-sm shadow-blue-500/10 hover:scale-105 transition-transform duration-500 ease-out font-medium"
           >
-            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
             <Download className="w-4 h-4 relative" />
             <span className="relative">Resume</span>
           </a>
@@ -260,21 +273,8 @@ export default function Hero() {
           animation: shooting-star 5.5s ease-in infinite;
         }
 
-        .halo-spin {
-          animation: halo-spin 42s linear infinite;
-        }
-        @keyframes halo-spin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-
         @media (prefers-reduced-motion: reduce) {
           .shooting-star,
-          .halo-spin,
           .animate-bounce {
             animation: none !important;
           }

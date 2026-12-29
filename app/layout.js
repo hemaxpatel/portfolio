@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import Particles from "@/components/ui/particles";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -166,8 +167,18 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#04060e] relative`}
       >
+        {/* Global deep-space background — scrolls with the page, not pinned to viewport */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute inset-0 bg-linear-to-b from-[#020308] via-[#04060e] to-[#08080d]" />
+          <Particles
+            className="absolute inset-0 z-0"
+            ease={80}
+            color="#ffffff"
+            refresh
+          />
+        </div>
         <Navbar />
         {children}
         <Analytics />

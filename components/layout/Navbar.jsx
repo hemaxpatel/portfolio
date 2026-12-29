@@ -49,8 +49,8 @@ export default function Navbar() {
       )}
 
       <nav
-        className={`relative z-50 mt-4 w-[95%] max-w-6xl border transition-all duration-300 bg-black/40 backdrop-blur-xl border-white/10 shadow-lg shadow-black/20 ${
-          isOpen ? "rounded-3xl" : "rounded-full"
+        className={`relative z-50 mt-4 w-[95%] max-w-6xl border transition-all duration-300 bg-black/40 backdrop-blur-md border-white/10 shadow-md shadow-black/15 ${
+          isOpen ? "rounded-2xl" : "rounded-full"
         } ${!scrolled ? "lg:bg-transparent lg:border-transparent lg:shadow-none" : ""}`}
       >
         <div className="px-6 py-3 flex justify-between items-center text-white">
